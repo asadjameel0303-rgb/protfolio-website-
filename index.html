@@ -1,0 +1,423 @@
+<think>
+Here's a thinking process that leads to the suggested code:
+
+1.  **Analyze the Request:**
+
+    *   **Goal:** Create a professional, fully responsive portfolio website.
+    *   **Tech Stack:** HTML, CSS, JavaScript (no frameworks like React or Bootstrap required, though useful to know, pure code is requested).
+    *   **Key Requirements:**
+        *   Dark theme.
+        *   Modern UI.
+        *   Smooth scrolling.
+        *   Animations (on scroll).
+        *   Hero section (Name, Title, CTA).
+        *   About Me section.
+        *   Skills section (Progress bars).
+        *   Projects section (Cards + Hover effects).
+        *   Testimonials section.
+        *   Contact Form (Validation).
+        *   Footer (Social icons).
+        *   Mobile-friendly (Responsive).
+        *   Clean, structured code with comments.
+        *   Design aesthetic: Attractive, minimal, suitable for freelancers/devs.
+
+2.  **Structure the Project:**
+
+    *   I'll need a single `index.html` file, a `style.css` file, and a `script.js` file to keep things organized, although I will provide them in a single block or separate blocks for the user to copy-paste easily.
+    *   **Color Palette:** Dark theme usually implies dark grays/blacks for background, white/light gray for text, and an accent color (like a vibrant blue, purple, or teal). Let's go with a sleek dark grey background (`#121212`) and a neon cyan/blue accent (`#00e5ff`).
+
+3.  **Drafting the HTML (Skeleton):**
+
+    *   `<!DOCTYPE html>`
+    *   `<head>`: Meta tags, title, link to CSS, Font Awesome (for icons), Google Fonts (for typography).
+    *   `<body>`:
+        *   `<nav>`: Logo, Links (Home, About, Skills, Projects, Contact), Hamburger menu.
+        *   `<header id="home">`: Hero content.
+        *   `<section id="about">`: Text + Image.
+        *   `<section id="skills">`: Progress bars.
+        *   `<section id="projects">`: Grid of cards.
+        *   `<section id="testimonials">`: Quotes.
+        *   `<section id="contact">`: Form.
+        *   `<footer>`: Social links.
+    *   `<script>`: Link to JS.
+
+4.  **Drafting the CSS (Styling & Layout):**
+
+    *   *Reset:* `box-sizing: border-box`, remove margins.
+    *   *Variables:* Define colors for easy editing.
+    *   *Typography:* Use 'Poppins' or 'Roboto' for a modern look.
+    *   *Navbar:* Fixed position, flexbox for alignment, sticky effect.
+    *   *Hero Section:* Flexbox or Grid, centered, big bold text.
+    *   *Animations:* Add simple CSS keyframes (fade-in).
+    *   *Skills:* Container for bars, inner bar for width (animate width on load).
+    *   *Projects:* Grid layout (`grid-template-columns: repeat(auto-fit, minmax(...))`). Card styling with hover transform (lift up) and shadow.
+    *   *Testimonials:* Simple blockquote style.
+    *   *Contact:* Form inputs styling, focus effects.
+    *   *Responsive:* Media queries for mobile (stacking elements, hamburger menu logic).
+
+5.  **Drafting the JavaScript (Functionality):**
+
+    *   *Smooth Scrolling:* Actually, CSS `scroll-behavior: smooth;` handles most of this now, but JS can ensure it works perfectly for anchor links.
+    *   *Mobile Menu:* Toggle class on click.
+    *   *Scroll Animations:* Use `IntersectionObserver` to detect when elements enter the viewport and add a class (e.g., `.visible`) to trigger CSS transitions.
+    *   *Skills Animation:* Trigger the width expansion of bars only when the skills section is visible.
+    *   *Form Validation:* Simple check (email format, empty fields) and show alert.
+
+6.  **Refining the Code (Self-Correction during drafting):**
+
+    *   *Critique:* Standard dark themes can look dull.
+    *   *Fix:* Add a subtle gradient to the Hero section or the buttons. Let's use a glassmorphism effect on the navbar.
+    *   *Critique:* The skills bars need to animate *only* when seen.
+    *   *Fix:* In the Intersection Observer, check if the target is the skills section, then loop through bars and set width.
+    *   *Critique:* Mobile menu needs to close when a link is clicked.
+    *   *Fix:* Add an event listener to nav links to remove the 'active' class from the menu.
+
+7.  **Final Code Assembly (Mental Check):**
+
+    *   **HTML:** Semantic tags used? Yes (`section`, `nav`, `footer`).
+    *   **CSS:** Variables used? Yes. Responsive? Yes (`@media`).
+    *   **JS:** Lightweight? Yes.
+
+8.  **Writing the Output:**
+
+    *   *Introduction:* Briefly explain the structure.
+    *   *HTML Block:* Complete with comments.
+    *   *CSS Block:* Complete with comments.
+    *   *JS Block:* Complete with comments.
+    *   *Instructions:* How to run it (create files, add images).
+
+9.  **(Self-Correction Post-Drafting):** I need to make sure the user knows to replace placeholders (like images) with their own, or I should use placeholder image services (like Unsplash source) so the code works immediately. I will use `source.unsplash.com` (or similar stable placeholder) for demo purposes.
+
+10. **Final Polish:** Ensure the color contrast is accessible and the design feels "Minimal and Modern" as requested. (Dark background `#121212`, Text `#ffffff`, Accent `#00d4ff`).
+
+**(Proceed to generate the code based on these steps.)**
+</think>Here is a complete, professional, and fully responsive portfolio website. I have separated the code into **HTML**, **CSS**, and **JavaScript**.
+
+To use this, create three files in a folder: `index.html`, `style.css`, and `script.js`.
+
+### 1. HTML (index.html)
+This file contains the structure. I have used semantic HTML5 tags and added comments explaining each section.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Doe | Full Stack Developer</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#home" class="logo">Portfo<span>lio.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h3>Hello, It's Me</h3>
+                <h1>John Doe</h1>
+                <h3>And I'm a <span class="multiple-text">Frontend Developer</span></h3>
+                <p>Building high-performance, modern, and responsive web applications with clean code and creative design.</p>
+                <div class="social-media">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+                <a href="#projects" class="btn">View My Work</a>
+            </div>
+            <div class="hero-img">
+                <!-- Placeholder image from Unsplash -->
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=600&q=80" alt="Profile Photo">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="heading">About <span>Me</span></h2>
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?fit=crop&w=600&q=80" alt="Workspace">
+                </div>
+                <div class="about-text">
+                    <h3>Frontend Designer & Developer</h3>
+                    <p>I am a passionate developer with expertise in building immersive user experiences. I specialize in modern JavaScript frameworks and responsive design. My goal is to create websites that not only look great but also perform flawlessly across all devices.</p>
+                    <a href="#" class="btn">Download CV</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="heading">My <span>Skills</span></h2>
+            <div class="skills-container">
+                <!-- Skill 1 -->
+                <div class="skill-box">
+                    <div class="skill-info">
+                        <h4>HTML5 & CSS3</h4>
+                        <h4>90%</h4>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" data-width="90%"></div>
+                    </div>
+                </div>
+                <!-- Skill 2 -->
+                <div class="skill-box">
+                    <div class="skill-info">
+                        <h4>JavaScript (ES6+)</h4>
+                        <h4>80%</h4>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" data-width="80%"></div>
+                    </div>
+                </div>
+                <!-- Skill 3 -->
+                <div class="skill-box">
+                    <div class="skill-info">
+                        <h4>React / Vue</h4>
+                        <h4>75%</h4>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" data-width="75%"></div>
+                    </div>
+                </div>
+                <!-- Skill 4 -->
+                <div class="skill-box">
+                    <div class="skill-info">
+                        <h4>UI/UX Design</h4>
+                        <h4>85%</h4>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" data-width="85%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="heading">Latest <span>Projects</span></h2>
+            <div class="projects-container">
+                <!-- Project Card 1 -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?fit=crop&w=600&q=80" alt="Project 1">
+                    <div class="project-layer">
+                        <h4>E-Commerce App</h4>
+                        <p>A fully responsive shopping platform with cart functionality.</p>
+                        <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <!-- Project Card 2 -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?fit=crop&w=600&q=80" alt="Project 2">
+                    <div class="project-layer">
+                        <h4>Dashboard UI</h4>
+                        <p>Data visualization dashboard for analytics.</p>
+                        <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <!-- Project Card 3 -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?fit=crop&w=600&q=80" alt="Project 3">
+                    <div class="project-layer">
+                        <h4>Social Media App</h4>
+                        <p>Real-time chat application using WebSockets.</p>
+                        <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="heading">Client <span>Reviews</span></h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"The attention to detail and responsiveness of the website exceeded our expectations. Highly recommended!"</p>
+                    <h4>Sarah Johnson</h4>
+                    <span>CEO, TechStart</span>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Delivered the project on time and the code quality was pristine. Easy to work with."</p>
+                    <h4>Mike Smith</h4>
+                    <span>Project Manager</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="heading">Contact <span>Me</span></h2>
+            <form id="contact-form">
+                <div class="input-box">
+                    <input type="text" id="name" placeholder="Full Name" required>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-box">
+                    <input type="number" id="phone" placeholder="Mobile Number">
+                    <input type="text" id="subject" placeholder="Email Subject" required>
+                </div>
+                <textarea id="message" cols="30" rows="10" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-text">
+            <p>Copyright &copy; 2023 by John Doe | All Rights Reserved.</p>
+        </div>
+        <div class="footer-iconTop">
+            <a href="#home"><i class="fas fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
+```
+
+### 2. CSS (style.css)
+This file handles the "Modern Dark UI", responsiveness, and animations.
+
+```css
+/* --- CSS VARIABLES & RESET --- */
+:root {
+    --bg-color: #121212;
+    --second-bg: #1e1e1e;
+    --text-color: #fff;
+    --main-color: #00e5ff; /* Neon Cyan */
+    --second-color: #aaa;
+    --box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    font-size: 62.5%; /* 1rem = 10px */
+    overflow-x: hidden;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* --- REUSABLE CLASSES --- */
+.heading {
+    text-align: center;
+    font-size: 4rem;
+    margin-bottom: 4rem;
+}
+
+.heading span {
+    color: var(--main-color);
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    background: var(--main-color);
+    border-radius: 4rem;
+    box-shadow: 0 0 1rem var(--main-color);
+    font-size: 1.6rem;
+    color: var(--second-bg);
+    letter-spacing: 0.1rem;
+    font-weight: 600;
+    transition: 0.3s ease;
+    border: 2px solid var(--main-color);
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--main-color);
+    box-shadow: none;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 9%;
+    background: rgba(18, 18, 18, 0.8);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(10px); /* Glassmorphism */
+}
+
+.logo {
+    font-size: 2.5rem;
+    color: var(--text-color);
+    font-weight: 700;
+    cursor: default;
+}
+
+.logo span {
+    color: var(--main-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 1.7rem;
+    color: var(--text-color);
+    margin-left: 2.5rem;
+    transition: 0
